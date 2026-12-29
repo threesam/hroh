@@ -1,7 +1,7 @@
 export default {
   widgets: [
     {name: 'structure-menu'},
-    { name: 'gumroad' },
+    {name: 'gumroad'},
     {
       name: 'project-info',
       options: {
@@ -38,7 +38,7 @@ export default {
         ]
       }
     },
-    {name: 'project-users', layout: {height: 'auto'}},
+    {name: 'project-users', layout: {height: 'auto'}}
     // {
     //   name: 'document-list',
     //   options: {title: 'Recent blog posts', order: '_createdAt desc', types: ['post']},

@@ -28,7 +28,7 @@ export default {
       description: 'This can be used to schedule post for publishing',
       options: {
         dateFormat: 'MM-DD-YYYY',
-        timeFormat: 'HH:mm',
+        timeFormat: 'HH:mm'
       }
     },
     {
