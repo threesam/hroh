@@ -37,3 +37,8 @@ installs only its own child lockfile.
 
 Verify both deployments after a change to the shared branch. Use `?test`
 on the film site to skip analytics until the next full page load.
+
+Publish documents in Sanity. To rebuild a site, trigger a deploy from its
+Netlify dashboard or merge a reviewed change into `production`. Never put
+deploy credentials in the Studio dashboard. The build includes its settings
+in public JavaScript. Rotate both previously embedded hooks in Netlify.

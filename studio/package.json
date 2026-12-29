@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "sanity start",
     "format": "prettier-eslint --write \"**/*.js\" \"!node_modules/**\"",
-    "build": "sanity build",
+    "build": "sanity build && node check-public.cjs",
     "graphql-deploy": "sanity graphql deploy --playground",
     "lint": "eslint . --ignore-pattern dist",
     "test": "npm run lint && npm run build && node --check dist/static/js/app.bundle.js && node --check dist/static/js/vendor.bundle.js"
@@ -32,7 +32,6 @@
     "sanity-plugin-content-model-graph": "1.1.1",
     "sanity-plugin-dark-theme-blue": "1.0.1",
     "sanity-plugin-dashboard-widget-document-list": "0.0.11",
-    "sanity-plugin-dashboard-widget-netlify": "1.3.2",
     "sanity-plugin-seo-tools": "1.1.2",
     "styled-components": "5.3.11"
   },
