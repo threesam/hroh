@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 for (const width of [375, 1280]) {
   test(`film, credits, articles and contact at ${width}px`, async ({ page, baseURL }) => {
     const errors = [];
+    const trackers = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width, height: 820 });
     // Use the public reader origin accepted by Sanity, but serve only the local export.
@@ -10,6 +11,7 @@ for (const width of [375, 1280]) {
     await page.route('**/*', async route => {
       const request = route.request();
       const url = new URL(request.url());
+      if (url.hostname === 'analytics.sixtom.com') trackers.push(url.pathname);
       if (request.method() === 'GET' && url.origin === site) {
         const response = await route.fetch({
           url: baseURL + url.pathname + url.search,
@@ -24,18 +26,25 @@ for (const width of [375, 1280]) {
       return route.fulfill({ status: 200, body: '', contentType: 'application/javascript' });
     });
 
-    await page.goto(site + '/?test');
+    await page.goto(site + (width === 375 ? '/?test' : '/'));
     await expect(page.locator('main h1')).toHaveText(/hard road of hope/i);
+    if (width === 1280) {
+      const script = page.locator('script[data-website-id]');
+      await expect(script).toHaveAttribute('data-website-id', 'bc250582-e2c5-4fad-b46a-a52e894dd689');
+      await expect(script).toHaveAttribute('data-do-not-track', 'true');
+    }
     await expect(page.locator('main h2').first()).toHaveText('Eleanor Goldfield');
     await expect.poll(() => page.locator('main img').first().evaluate(img => img.naturalWidth))
       .toBeGreaterThan(0);
     const order = page.getByRole('link', { name: 'Order Now' });
+    await expect(order).toHaveAttribute('data-umami-event', 'Order now');
     await expect(order).toHaveAttribute('href', 'https://gumroad.com/l/HardRoadOfHope');
     await order.focus();
     await expect(order).toBeFocused();
 
     await page.getByRole('link', { name: 'Trailers' }).click();
     await expect(page.locator('main iframe')).toHaveCount(2);
+    await expect(order).toHaveAttribute('data-umami-event', 'Order now');
     await expect(order).toHaveAttribute('href', 'https://gumroad.com/l/HardRoadOfHope');
 
     const nav = page.getByRole('navigation');
@@ -50,6 +59,11 @@ for (const width of [375, 1280]) {
     await nav.getByText('Contact').click();
     await expect(page.getByText('ArtKillingApathy', { exact: true }))
       .toHaveAttribute('href', 'https://artkillingapathy.com/contact');
+    await expect(page.locator('a[data-umami-event="Screening inquiry"]'))
+      .toHaveAttribute('href', 'https://artkillingapathy.com/contact');
+    await expect(page.locator('a[data-umami-event="Site credit"]'))
+      .toHaveAttribute('href', 'https://threesam.com');
+    expect(trackers).toEqual(width === 375 ? [] : ['/script.js']);
     if (width > 768) {
       await expect(page.locator('#contact-sketch canvas')).toBeAttached();
     } else {

@@ -33,6 +33,6 @@
   }
 </style>
 
-<a rel="noopener" {id} {href}>
+<a rel="noopener" {id} {href} data-umami-event="Order now">
   <slot />
 </a>

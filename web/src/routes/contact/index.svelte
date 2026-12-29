@@ -44,7 +44,7 @@
     <p>
       “Hard Road of Hope” is available for screenings and educational purposes.
       Please contact us at
-      <a class="aka" href="https://artkillingapathy.com/contact" target="_blank"
+      <a class="aka" data-umami-event="Screening inquiry" href="https://artkillingapathy.com/contact" target="_blank"
         >ArtKillingApathy</a
       > to discuss.
     </p>
