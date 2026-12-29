@@ -39,18 +39,22 @@ for (const width of [375, 1280]) {
     const order = page.getByRole('link', { name: 'Order Now' });
     await expect(order).toHaveAttribute('data-umami-event', 'Order now');
     await expect(order).toHaveAttribute('href', 'https://gumroad.com/l/HardRoadOfHope');
+    const nav = page.getByRole('navigation');
+    const blog = nav.getByText('Blog');
+    await page.keyboard.press('Tab');
+    await expect(blog).toBeFocused();
+    await expect(blog).not.toHaveCSS('outline-style', 'none');
     await order.focus();
     await expect(order).toBeFocused();
+    await expect(order).not.toHaveCSS('outline-style', 'none');
 
     await page.getByRole('link', { name: 'Trailers' }).click();
     await expect(page.locator('main iframe')).toHaveCount(2);
     await expect(order).toHaveAttribute('data-umami-event', 'Order now');
     await expect(order).toHaveAttribute('href', 'https://gumroad.com/l/HardRoadOfHope');
 
-    const nav = page.getByRole('navigation');
     await nav.getByText('About').click();
     await expect(page.locator('#director')).toHaveText('Eleanor Goldfield');
-    const blog = nav.getByText('Blog');
     const prefetch = page.waitForRequest(request => {
       const url = new URL(request.url());
       return url.hostname.endsWith('.apicdn.sanity.io') &&

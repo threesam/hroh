@@ -15,14 +15,6 @@
     --bshadow-color: rgba(100, 100, 100, 0.3);
 }
 
-a:active,
-a:focus {
-    outline: 0;
-    border: none;
-    outline-style: none;
-    -moz-outline-style: none;
-}
-
 @font-face {
     font-family: 'norwester';
     src: url('/fonts/norwester-webfont.woff2') format('woff2'),
