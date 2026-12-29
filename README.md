@@ -43,3 +43,7 @@ Publish documents in Sanity. To rebuild a site, trigger a deploy from its
 Netlify dashboard or merge a reviewed change into `production`. Never put
 deploy credentials in the Studio dashboard. The build includes its settings
 in public JavaScript. Rotate both previously embedded hooks in Netlify.
+
+Sanity 2.36.2 places sign-in buttons directly inside a list. The Studio
+build changes only their container to a div in the installed login package.
+Review `studio/fix-login-markup.cjs` when updating Sanity.
