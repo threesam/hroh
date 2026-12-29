@@ -2,8 +2,8 @@ import resolve from '@rollup/plugin-node-resolve';
 import replace from '@rollup/plugin-replace';
 import commonjs from '@rollup/plugin-commonjs';
 import svelte from 'rollup-plugin-svelte';
-import babel from 'rollup-plugin-babel';
-import { terser } from 'rollup-plugin-terser';
+import { babel } from '@rollup/plugin-babel';
+import terser from '@rollup/plugin-terser';
 import json from '@rollup/plugin-json';
 import config from 'sapper/config/rollup.js';
 import pkg from './package.json';
@@ -24,12 +24,12 @@ export default {
     output: config.client.output(),
     plugins: [
       replace({
+        preventAssignment: true,
         'process.browser': true,
         'process.env.NODE_ENV': JSON.stringify(mode),
       }),
       svelte({
-        dev,
-        hydratable: true,
+        compilerOptions: { dev, hydratable: true },
         emitCss: true,
       }),
       resolve({
@@ -42,7 +42,7 @@ export default {
       legacy &&
         babel({
           extensions: ['.js', '.mjs', '.html', '.svelte'],
-          runtimeHelpers: true,
+          babelHelpers: 'runtime',
           exclude: ['node_modules/@babel/**'],
           presets: [
             [
@@ -77,12 +77,13 @@ export default {
     output: config.server.output(),
     plugins: [
       replace({
+        preventAssignment: true,
         'process.browser': false,
         'process.env.NODE_ENV': JSON.stringify(mode),
       }),
       svelte({
-        generate: 'ssr',
-        dev,
+        compilerOptions: { dev, generate: 'ssr' },
+        emitCss: false,
       }),
       resolve({
         dedupe,
@@ -104,6 +105,7 @@ export default {
     plugins: [
       resolve(),
       replace({
+        preventAssignment: true,
         'process.browser': true,
         'process.env.NODE_ENV': JSON.stringify(mode),
       }),

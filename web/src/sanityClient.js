@@ -1,10 +1,11 @@
-import sanityClient from '@sanity/client'
+import {createClient} from '@sanity/client'
 import { api } from '../../studio/sanity.json'
 const { projectId, dataset } = api
 
-const client = sanityClient({
+const client = createClient({
   projectId,
   dataset,
+  apiVersion: '2023-02-04',
   useCdn: true
 })
 

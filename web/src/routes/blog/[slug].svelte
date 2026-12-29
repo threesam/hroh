@@ -36,19 +36,8 @@
     const {title, author, image, alt, publishedAt, slug, body} = post
     const excerpt = post.excerpt[0].children[0].text
 
-    // const url = `${site}/${slug}`
-
-    // image url function
-    import myConfiguredSanityClient from '../../sanityClient'
-    import imageUrlBuilder from '@sanity/image-url'
     import serializers from '../../components/serializers'
     import InternalLink from '../../components/InternalLink.svelte'
-
-    // const builder = imageUrlBuilder(myConfiguredSanityClient)
-
-    // function urlFor(source) {
-    //     return builder.image(source)
-    // }
 </script>
 
 <Head {title} image={`${image}?w=640&h=442`} {alt} {excerpt} slug={`blog/${slug}`} />
