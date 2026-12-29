@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "sanity start",
     "format": "prettier-eslint --write \"**/*.js\" \"!node_modules/**\"",
-    "build": "sanity build && node check-public.cjs",
+    "build": "node fix-login-markup.cjs && sanity build && node check-public.cjs",
     "graphql-deploy": "sanity graphql deploy --playground",
     "lint": "eslint . --ignore-pattern dist",
     "test": "npm run lint && npm run build && node --check dist/static/js/app.bundle.js && node --check dist/static/js/vendor.bundle.js"
