@@ -36,4 +36,4 @@ installs only its own child lockfile.
 | Studio | `npm run build-studio` | `studio/dist` |
 
 Verify both deployments after a change to the shared branch. Use `?test`
-on the film site's first page load to skip analytics for that session.
+on the film site to skip analytics until the next full page load.

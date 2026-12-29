@@ -57,10 +57,9 @@ for (const width of [375, 1280]) {
     await expect(page.locator('main h1')).toHaveText(title);
     await expect(page).toHaveURL(/\/blog\/.+/);
     await nav.getByText('Contact').click();
-    await expect(page.getByText('ArtKillingApathy', { exact: true }))
-      .toHaveAttribute('href', 'https://artkillingapathy.com/contact');
-    await expect(page.locator('a[data-umami-event="Screening inquiry"]'))
-      .toHaveAttribute('href', 'https://artkillingapathy.com/contact');
+    const contact = page.getByRole('link', { name: 'ArtKillingApathy', exact: true });
+    await expect(contact).toHaveAttribute('href', 'https://artkillingapathy.com/contact');
+    await expect(contact).toHaveAttribute('data-umami-event', 'Screening inquiry');
     await expect(page.locator('a[data-umami-event="Site credit"]'))
       .toHaveAttribute('href', 'https://threesam.com');
     expect(trackers).toEqual(width === 375 ? [] : ['/script.js']);
