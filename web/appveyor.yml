@@ -10,9 +10,12 @@ build: off
 environment:
   matrix:
     # node.js
-    - nodejs_version: stable
+    - nodejs_version: "24"
 
 install:
   - ps: Install-Product node $env:nodejs_version
-  - npm ci
-  - npx playwright install chromium
+  - npm --prefix web ci --ignore-scripts
+  - npm --prefix web exec -- playwright install chromium
+
+test_script:
+  - npm --prefix web test
