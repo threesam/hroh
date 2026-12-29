@@ -4,9 +4,9 @@
 
 	// image url function
 	import myConfiguredSanityClient from '../sanityClient'
-	import imageUrlBuilder from '@sanity/image-url'
+	import {createImageUrlBuilder} from '@sanity/image-url'
 
-	const builder = imageUrlBuilder(myConfiguredSanityClient)
+	const builder = createImageUrlBuilder(myConfiguredSanityClient)
 
 	function urlFor(source) {
 		return builder.image(source)

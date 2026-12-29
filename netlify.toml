@@ -1,0 +1,11 @@
+[build]
+  command = '''
+    case "$SITE_NAME" in
+      hroh) npm run build-web ;;
+      hroh-studio) npm run build-studio && cp studio/netlify.toml studio/dist/ ;;
+      *) echo "Unknown Hard Road of Hope site" >&2; exit 1 ;;
+    esac
+  '''
+
+[build.environment]
+  NODE_VERSION = "24.15.0"

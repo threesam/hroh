@@ -6,7 +6,7 @@
 		  "alt": image.alt,
 		  title,
 		  "author": author->name,
-		  ...
+		  description
 		}`;
     const laurels = `*[_type == 'laurel']|order(_createdAt desc){
 		...,

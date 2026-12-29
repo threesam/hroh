@@ -3,21 +3,21 @@
   "name": "sanity-sapper-blog",
   "version": "1.0.23",
   "scripts": {
-    "build": "lerna run build --parallel",
-    "build-studio": "lerna bootstrap && (cd studio && npm run build)",
-    "build-web": "lerna bootstrap && (cd web && npm run export)",
-    "dev": "lerna run dev --parallel",
-    "format": "lerna run format",
-    "graphql-deploy": "lerna run graphql-deploy",
-    "lint": "lerna run lint",
-    "postinstall": "lerna bootstrap",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "setup": "npm run setup-web && npm run setup-studio",
+    "setup-web": "npm ci --prefix web --ignore-scripts",
+    "setup-studio": "npm ci --prefix studio --ignore-scripts --legacy-peer-deps",
+    "build": "npm --prefix web run build && npm --prefix studio run build",
+    "build-web": "npm run setup-web && npm --prefix web run export",
+    "build-studio": "npm run setup-studio && npm --prefix studio run build",
+    "dev": "run-p --race dev:web dev:studio",
+    "dev:web": "npm --prefix web run dev",
+    "dev:studio": "npm --prefix studio run dev",
+    "format": "npm --prefix studio run format",
+    "graphql-deploy": "npm --prefix studio run graphql-deploy",
+    "lint": "npm --prefix studio run lint",
+    "test": "npm --prefix web test && npm --prefix studio test"
   },
   "devDependencies": {
-    "@sanity/cli": "^1.150.1",
-    "cypress": "^5.5.0",
-    "lerna": "^3.22.1",
-    "p5": "^1.1.9"
-  },
-  "dependencies": {}
+    "npm-run-all2": "9.1.0"
+  }
 }

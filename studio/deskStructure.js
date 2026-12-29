@@ -1,6 +1,6 @@
 import S from '@sanity/desk-tool/structure-builder'
 
-import { MdSettings, MdPerson, MdBeachAccess, MdStar, MdFreeBreakfast, MdFavorite, MdAttachMoney, MdRadio, MdLoupe, MdFlashAuto } from 'react-icons/md'
+import {MdSettings, MdPerson, MdBeachAccess, MdStar, MdFreeBreakfast, MdFavorite, MdAttachMoney, MdRadio, MdLoupe, MdFlashAuto} from 'react-icons/md'
 
 const hiddenDocTypes = listItem =>
   !['category', 'author', 'post', 'siteSettings', 'laurel', 'press', 'praise', 'cast', 'crew', 'patrons', 'resources', 'specialThanks', 'screening'].includes(listItem.getId())
@@ -10,30 +10,30 @@ export default () =>
     .title('Content')
     .items([
       S.listItem()
-      .title('Settings')
-      .icon(MdSettings)
-      .child(
-        S.editor()
-        .id('siteSettings')
-        .schemaType('siteSettings')
-        .documentId('siteSettings')
+        .title('Settings')
+        .icon(MdSettings)
+        .child(
+          S.editor()
+            .id('siteSettings')
+            .schemaType('siteSettings')
+            .documentId('siteSettings')
         ),
-        S.listItem()
+      S.listItem()
         .title('Screening')
         .schemaType('screening')
-          .icon(MdFlashAuto)
+        .icon(MdFlashAuto)
         .child(S.documentTypeList('screening').title('Screening')),
       S.listItem()
-          .title('Blog posts')
-          .schemaType('post')
+        .title('Blog posts')
+        .schemaType('post')
         .icon(MdBeachAccess)
-          .child(S.documentTypeList('post').title('Blog posts')),
-        S.listItem()
-          .title('Authors')
-          .icon(MdPerson)
-          .schemaType('author')
-          .child(S.documentTypeList('author').title('Authors')),
-          S.listItem()
+        .child(S.documentTypeList('post').title('Blog posts')),
+      S.listItem()
+        .title('Authors')
+        .icon(MdPerson)
+        .schemaType('author')
+        .child(S.documentTypeList('author').title('Authors')),
+      S.listItem()
         .title('Cast')
         .icon(MdPerson)
         .schemaType('cast')
@@ -78,9 +78,8 @@ export default () =>
         .icon(MdStar)
         .schemaType('resources')
         .child(S.documentTypeList('resources').title('Resources')),
-        // This returns an array of all the document types
-        // defined in schema.js. We filter out those that we have
+      // This returns an array of all the document types
+      // defined in schema.js. We filter out those that we have
       // defined the structure above
       ...S.documentTypeListItems().filter(hiddenDocTypes)
     ])
-    
