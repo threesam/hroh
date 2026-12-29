@@ -27,13 +27,14 @@ and in each subdirectory to check each dependency tree separately.
 
 ## Netlify
 
-Both projects deploy from the `production` branch. Each build command
-installs only its own child lockfile.
+Both projects deploy from the `production` branch. The root `netlify.toml` selects
+the command by Netlify site name and installs only that project’s lockfile.
+Keep each project’s publish directory in its Netlify settings.
 
 | Project | Root command | Publish directory |
 | --- | --- | --- |
-| Film | `npm run build-web` | `web/__sapper__/export` |
-| Studio | `npm run build-studio` | `studio/dist` |
+| `hroh` | `npm run build-web` | `web/__sapper__/export` |
+| `hroh-studio` | `npm run build-studio` | `studio/dist` |
 
 Verify both deployments after a change to the shared branch. Use `?test`
 on the film site to skip analytics until the next full page load.
