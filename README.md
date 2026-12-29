@@ -1,30 +1,39 @@
-# hroh
+# Hard Road of Hope
 
-_Fully customizable blog template with a Svelte.js front-end._
+The film site is a static Sapper export in `web`. Sanity Studio lives in
+`studio`. Each directory has its own npm lockfile. The root package runs both
+development servers.
 
-Deployed from [sanity.io/create](https://www.sanity.io/create?template=sanity-io/sanity-template-sapper-blog)
+## Development
 
-## What you have
+Use Node 24.15 or later in the Node 24 line and npm 11. Run `npm ci` and
+`npm run setup` from the root. The setup command installs the two lockfiles
+separately. Only the legacy Studio needs npm's legacy peer resolution.
 
-- A Military-grade progressive blog with [Sapper](https://sapper.svelte.dev/)
-- Structured content using [Sanity.io](https://www.sanity.io)
-- Global deployment on [Netlify](https://netlify.com)
+`npm run dev` starts the [film site](http://localhost:3000) and
+[editor](http://localhost:3333). The public dataset serves the film content.
+The reader origin must be allowed by Sanity for client-side navigation.
 
-## Quick start
+## Verification
 
-1. Clone this repository
-2. `npm install` in the project root folder on local
-3. `npm run dev` to start the studio and frontend locally
-   - Your studio should be running on [http://localhost:3333](http://localhost:3333)
-   - Your frontend should be running on [http://localhost:3000](http://localhost:3000)
-4. `npm run build` to build to production locally
+Run `npm --prefix web exec -- playwright install chromium` once, then
+`npm test`. The web tests serve a local export under the reader origin in
+Playwright. They read published content and images. Outbound analytics,
+checkout and video requests are intercepted. The Studio checks lint the
+sources, build the editor and check the generated JavaScript.
 
-## Deploy changes
+`npm run build` builds both installed projects. Run `npm audit` at the root
+and in each subdirectory to check each dependency tree separately.
 
-Netlify automatically deploys new changes commited to master on GitHub. If you want to change deployment branch, do so in [build & deploy settings on Netlify](https://www.netlify.com/docs/continuous-deployment/#branches-deploys).
+## Netlify
 
-## Stuck? Get help
+Both projects deploy from the `production` branch. Each build command
+installs only its own child lockfile.
 
-[![Slack Community Button](https://slack.sanity.io/badge.svg)](https://slack.sanity.io/)
+| Project | Root command | Publish directory |
+| --- | --- | --- |
+| Film | `npm run build-web` | `web/__sapper__/export` |
+| Studio | `npm run build-studio` | `studio/dist` |
 
-Join [Sanity’s developer community](https://slack.sanity.io) or ping us [on twitter](https://twitter.com/sanity_io).
+Verify both deployments after a change to the shared branch. Use `?test`
+on the film site's first page load to skip analytics for that session.
