@@ -50,7 +50,16 @@ for (const width of [375, 1280]) {
     const nav = page.getByRole('navigation');
     await nav.getByText('About').click();
     await expect(page.locator('#director')).toHaveText('Eleanor Goldfield');
-    await nav.getByText('Blog').click();
+    const blog = nav.getByText('Blog');
+    const prefetch = page.waitForRequest(request => {
+      const url = new URL(request.url());
+      return url.hostname.endsWith('.apicdn.sanity.io') &&
+        url.searchParams.get('query')?.includes('Synopsis') &&
+        url.searchParams.get('query')?.includes('publishedAt');
+    }, { timeout: 5000 });
+    await blog.hover();
+    await prefetch;
+    await blog.click();
     const entry = page.locator('main a[href^="blog/"]').first();
     const title = await entry.locator('h3').innerText();
     await entry.click();
